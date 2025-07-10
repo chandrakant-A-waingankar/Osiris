@@ -1,0 +1,34 @@
+{
+    "URL": "https://mail.centos8.lofas.iwqa2.com/",
+    "username": "chandrakant@centos8.lofas.iwqa2.com",
+    "password": "Mail@123",
+    "Email_Users_data": {
+        "recipient1": ["testuser1@rocky01.iwqa1.com","Test_subject ", "This is for testing ", "../testdata/File_n_Documents/sample1.jpg"],
+        "recipient2": ["testuser2@rocky01.iwqa1.com","Test_subject ", "This is for testing "],
+        "recipient3": ["testuser3@rocky01.iwqa1.com","Test_subject ", "This is for testing "]        
+    },
+    "Folder_names_for_test": [  "Test_Folder_1", 
+                                "Test_Folder_2", 
+                                "Test_Folder_3", 
+                                "Test_Folder_4", 
+                                "Test_Folder_5", 
+                                "Test_Folder_6"
+                            ],
+
+    "Notes_data_for_test": {
+        "Note_1": {
+            "name": "Test_Note_1",
+            "body": "Alice is a boy and Alice is a girl"
+        }
+    },
+    "Documents_data_for_test": {
+        "Document": {
+            "name": "Test_File_101_"
+        }
+    },
+    "Files_to_upload": {
+        "sample1": "testdata/File_n_Documents/sample1.jpg",
+        "excel": "testdata/File_n_Documents/EXCEL_DATA.xlsx"
+    }
+    
+}
