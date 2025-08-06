@@ -28,7 +28,11 @@
     },
     "Files_to_upload": {
         "sample1": "testdata/File_n_Documents/sample1.jpg",
-        "excel": "testdata/File_n_Documents/EXCEL_DATA.xlsx"
+        "excel": "testdata/File_n_Documents/EXCEL_DATA.xlsx",
+        "filename_as_&#": "testdata/File_n_Documents/&#.jpg",
+        "filename_as_12345": "testdata/File_n_Documents/12345.jpg",
+        "filename_as_AAAaaa": "testdata/File_n_Documents/AAAaaa.jpg",
+        "filename_as_AA aa 12345 ##": "testdata/File_n_Documents/AA aa 12345 ##.jpg"
     }
     
 }

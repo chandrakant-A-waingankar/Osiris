@@ -4,74 +4,64 @@ import selectorsdata from '../testdata/selectors.json'
 import {v4 as uuidv4} from 'uuid'
 
 
-export class FrameworkBase 
+export class Base 
 {
     page: Page
-    masterdata = masterdata
-    URL: string = masterdata.URL
-    username: string = masterdata.username
-    password: string = masterdata.password
-    selectors = selectorsdata
+    static masterdata = masterdata
+    static URL: string = masterdata.URL
+    static username: string = masterdata.username
+    static password: string = masterdata.password
+    //static selectors = selectorsdata
+    username = (): Locator => this.page.locator("input[name='email-address']")
+    password = (): Locator => this.page.locator("input[name='password']")
+    next_button = (): Locator => this.page.locator("button[name='next']")
+    pre_loader = (): Locator => this.page.locator("div[id='gui.preloader#state']")
+    module = (module: string): Locator => this.page.locator(`a.${module}`)
 
-
-    constructor(page: Page)
-    {
+    constructor(page: Page) {
         this.page = page        
     }
 
-    async open_URL_and_perform_login()
-    {
-        await this.page.goto(this.URL, {timeout: 5*60*1000})
-        await this.page.fill(this.selectors.LoginPage.username, this.username)
-        await this.page.click(this.selectors.LoginPage.next_button)
-        await this.page.fill(this.selectors.LoginPage.password, this.password)
-        await this.page.click(this.selectors.LoginPage.next_button)
-        await expect(this.page.locator(this.selectors.LoginPage.pre_loader)).toBeVisible({timeout: 5*60*1000})
-        await expect(this.page.locator(this.selectors.LoginPage.pre_loader)).toBeHidden({timeout: 5*60*1000})
-        await expect(this.page.locator(this.selectors.Dashboard.module.replace('{}','dashboard'))).toBeVisible({timeout: 4*60*1000})
+    async open_URL_and_perform_login() {
+        await this.page.goto(Base.URL, {timeout: 5*60*1000})
+        await this.username().fill(Base.username)
+        await this.next_button().click()
+        await this.password().fill(Base.password)
+        await this.next_button().click()
+        await expect( this.pre_loader() ).toBeVisible({timeout: 5*60*1000})
+        await expect( this.pre_loader() ).toBeHidden({timeout: 5*60*1000})
+        await expect(this.module('dashboard')).toBeVisible({timeout: 4*60*1000})
     }
 
     /**
      * returns the string containing UUID
     */
-    generate_uuid(): string
-    {
+    generate_uuid(): string {
         return uuidv4()
     }
 
-    increment_filename_by(filename: string, number: number): string
-    {
+    /**
+     * This method is used to suffix the file name, like (1) or (2) or (3)
+     * as per the number provided.
+    */
+    increment_filename_by(filename: string, number: number): string {
         if (filename.includes('.')) {
             const filenameArray = filename.split(".")
             const name = filenameArray[0]
             const ext = filenameArray[1]
-            return name +"("+number+")."+ ext
+            return name + "(" + number + ")." + ext
         }
         else
-            return filename +"("+number+")";       
+            return filename + "(" + number + ")" ;       
     }
 
-    async perform_right_click_on_element(element: Locator | string, delay?: number) {
-        if (typeof element == "string")
-            await this.page.locator(element).click({button: 'right', delay: delay})
-        else
-            await element.click({button: 'right', delay: delay})
+    async get_texts(elements: Locator) {
+        return await elements.allTextContents()  
     }
 
-    async select_all_and_right_click(elements: Locator[] | string) {
-        if(typeof elements == "string") {
-             
-        }
+    async wait_for_page_to_load_completely(timeout?: number) {
+        await this.page.waitForLoadState('domcontentloaded', {timeout: timeout})
+        await this.page.waitForLoadState('load', {timeout: timeout})
     }
-
-    async right_click(element: string, s?: string){
-        if (s)
-            this.page.locator(s).click()
-        else
-            this.page.frameLocator(element).locator('').click()
-    }
-
-
-    
 
 }

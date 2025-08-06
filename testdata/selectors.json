@@ -12,8 +12,7 @@
         "username": "input[name='email-address']",
         "password": "input[name='password']",
         "next_button": "button[name='next']",
-        "pre_loader": "div[id='gui.preloader#state']",
-        "tbutton": "page.getByRole('button', { name: 'submit' });"
+        "pre_loader": "div[id='gui.preloader#state']"
     },
     "Dashboard": {
         "documents_iframe": "iframe[name=frameEditor']",
@@ -43,8 +42,7 @@
             "logout_button": ".logout",
             "options_button": "div[rel='set-settings']",
             "administrator_options_button": "div[rel='set-settings']",
-            "close_settings_panel": "div[id='gui.frm_main.rslide.settings#btn_close']",
-        "confirm_Delete": "//button[span[text()='Delete']]"
+            "close_settings_panel": "div[id='gui.frm_main.rslide.settings#btn_close']"
     },
     "Email": {
         "email_module_window": "//div[@id='gui.M#container']",
@@ -82,7 +80,7 @@
     },
     "Notes": {
         "Note_subject": "input[placeholder='Note Subject']",
-        "save_icon": "div.css-1xdhyk6.css-1vh6jy8",
+        "save_icon": "button.css-xar92w",
         "close_note": "#gui\\.dashboard_window\\#rem",
         "Note_body": "div.fr-element.fr-view"
     },
@@ -93,6 +91,7 @@
         "loading_dialog_box": "div.asc-loadmask-body",
         "close_editor": "div[id='gui.doc#rem']",
         "canvas": "#id_viewer_overlay",
+        "all_folders": "#TreeSidebar_0 div>span",
         "folder_with_name": "//div[span[text()='{}']]",
         "Column_Header_Actions": "//div[span[text()='Actions']]",
         "select_folder": "//div[@id='gui.frm_select_folder#container']//div[b/span[text()='{}']]",

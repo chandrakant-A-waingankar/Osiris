@@ -1,8 +1,6 @@
 import {test, expect} from '../CustomFixtures/testextended'
-import { Dashboard } from '../Resources/Dashboard';
 
-
-test.beforeEach(    async({Base}) =>            { test.setTimeout(300000); await Base.open_URL_and_perform_login()  })
+test.beforeEach(    async({DashboardPage}) =>            { test.setTimeout(300000); await DashboardPage.open_URL_and_perform_login()  })
 
 test.afterEach(     async({DashboardPage}) =>   { await DashboardPage.delete_all_items_on_dashboard(); await DashboardPage.logout()    })
                                                   
@@ -39,20 +37,20 @@ test('verify uploading file to dashboard', async ({DashboardPage}) => {
 
 test('Create Note using New Button', {tag: '@doc1test'}, async ({DashboardPage})=> {
     await DashboardPage.create_new_item('note')
-    await DashboardPage.create_note_on_dashboard()
+    await DashboardPage.create_note()
 })
 
 test('Create Document using New Button', {tag: '@doc1test'}, async ({DashboardPage})=> {
     await DashboardPage.create_new_item('word')
-    await DashboardPage.create_doc_on_dashboard('Document')
+    await DashboardPage.create_doc('Document')
 })
 
 test('Create Spreadsheet using New Button', {tag: '@doc1test'}, async ({DashboardPage})=> {
     await DashboardPage.create_new_item('excel')
-    await DashboardPage.create_doc_on_dashboard('Spreadsheet')
+    await DashboardPage.create_doc('Spreadsheet')
 })
 
 test('Create Presentation using New Button', {tag: '@doc1test'}, async ({DashboardPage})=> {
     await DashboardPage.create_new_item('powerpoint')
-    await DashboardPage.create_doc_on_dashboard('Presentation')
+    await DashboardPage.create_doc('Presentation')
 })
